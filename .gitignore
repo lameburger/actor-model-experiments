@@ -26,6 +26,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# ESP32 firmware (local only)
+esp32_berryimu/
+
 # Model checkpoints
 checkpoints/
 runs/

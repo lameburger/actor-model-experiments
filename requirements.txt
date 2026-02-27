@@ -1,0 +1,29 @@
+# Excavator Frame Prediction Model Dependencies
+
+# Core ML
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Transformers
+einops>=0.7.0
+timm>=0.9.0
+
+# Video/Image processing
+opencv-python>=4.8.0,<4.10.0
+
+# Data handling
+pandas>=2.0.0
+numpy>=1.24.0,<2.0.0  # PyTorch 2.2.x requires numpy <2
+
+# Logging and visualization
+tensorboard>=2.15.0
+matplotlib>=3.7.0
+
+# Config
+PyYAML>=6.0
+
+# Hugging Face (for downloading dataset)
+huggingface_hub>=0.20.0
+
+# Colab progress bars
+tqdm>=4.42.0

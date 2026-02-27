@@ -1,0 +1,51 @@
+# Excavator Frame Prediction Model Configuration
+# Optimized for A100 (40GB)
+
+# Data settings
+data:
+  data_dir: "excavator_data"
+  future_offset: 10  # Predict 10 frames (400ms) into the future
+  frame_size: [256, 144]  # Width x Height
+  num_bins: 256  # Joystick tokenization bins
+  val_ratio: 0.2  # Validation set ratio
+  num_workers: 8  # DataLoader workers (increased for A100)
+  cache_frames: true  # Preload frames to RAM for faster training
+
+# Model settings
+model:
+  type: "small"  # "small" or "tiny"
+  img_size: [256, 144]
+  patch_size: 16
+  embed_dim: 384
+  depth: 6
+  num_heads: 6
+  mlp_ratio: 4.0
+  dropout: 0.1
+
+# Training settings (A100 optimized)
+training:
+  batch_size: 32  # A100 can handle 32-48
+  epochs: 50
+  learning_rate: 0.0002  # Slightly higher LR for larger batch
+  weight_decay: 0.01
+  warmup_epochs: 5
+  
+  # Learning rate schedule
+  lr_scheduler: "cosine"  # "cosine" or "step"
+  min_lr: 0.000001
+  
+  # Loss function
+  loss: "mse"  # "mse", "l1", or "perceptual"
+  
+  # Checkpointing
+  save_every: 5  # Save checkpoint every N epochs
+  checkpoint_dir: "checkpoints"
+
+# Logging
+logging:
+  log_dir: "runs"
+  log_every: 50  # Log more frequently
+  sample_every: 250  # Generate sample predictions more often
+
+# Device
+device: "auto"  # "auto", "cuda", "mps", or "cpu"

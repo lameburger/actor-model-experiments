@@ -1,0 +1,35 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Data (re-download with download_excavator_data.py)
+excavator_data/
+
+# Caches
+.cache/
+*.cache
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Model checkpoints
+checkpoints/
+runs/
+wandb/
+*.pt
+*.onnx
+*.pth
